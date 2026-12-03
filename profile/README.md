@@ -93,18 +93,19 @@ EU의 직업·기술 온톨로지 ESCO와 국가직무능력표준 NCS의 능력
 
 ### 공통 과제와 확장 슬롯
 
-같은 공고 지원자끼리 비교할 수 있도록 공고 기준의 공통 과제를 먼저 만들고, 해당 역량이 있는 지원자에게만 열리는 확장 슬롯을 덧붙입니다.
+같은 공고 지원자끼리 비교할 수 있도록 공고 기준의 공통 과제를 먼저 만듭니다.
 
-<table>
-  <tr>
-    <td><img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/03-common-spec.png?raw=true" alt="공통 과제 명세 예시"></td>
-    <td><img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/04-slot-spec.png?raw=true" alt="확장 슬롯 명세 예시"></td>
-  </tr>
-  <tr>
-    <td align="center">공통 과제</td>
-    <td align="center">확장 슬롯</td>
-  </tr>
-</table>
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/03-common-spec.png?raw=true" alt="공통 과제 명세 예시" width="80%">
+
+공통 과제가 다루지 않은 역량은 확장 슬롯으로 덧붙입니다. 슬롯마다 재는 역량과 시간·함정·자료가 정해져 있고, 그 역량을 이력서에 적은 지원자에게만 배정됩니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/extension-slots.png?raw=true" alt="확장 슬롯 목록과 지원자 배정" width="100%">
+
+### 경험 검증 — 이력서에 적은 경험 확인하기
+
+슬롯을 배정한 이력서 주장마다, 지원자에게 보여 줄 연결 문구와 면접관용 확인 질문을 만듭니다. 이력서에 적은 경험을 면접에서 구체적으로 다시 확인하기 위해서입니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/experience-check.png?raw=true" alt="이력서 주장별 연결 문구와 면접 확인 질문" width="100%">
 
 ### 과제 코드 생성 파이프라인
 
