@@ -1,0 +1,98 @@
+# Wing-C
+
+**AI 시대의 개발자 채용 검증 도구**
+
+AI가 알고리즘 문제를 몇 초 만에 풀게 되면서, 코딩 테스트 점수만으로는 지원자의 기본기를 가려내기 어려워졌습니다.
+Wing-C는 지원자가 **AI와 함께 실제 업무에 가까운 과제를 푸는 과정**을 기록하고, 그 결과와 과정을 함께 평가합니다.
+
+MODAC-LAB 5기 스터디 「AI시대 개발자 채용검증 도구 만들기」에서 5주 동안 만들었습니다.
+
+## 이렇게 동작합니다
+
+### 1. 채용담당자 인터뷰
+
+담당자와 AI가 대화하며 팀이 실제로 겪은 사례와 입사 후 기대하는 결과를 모읍니다. 이름·연락처·회사명은 가명 표시로 가려서 저장하고, AI에도 가린 글만 보냅니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/08-recruiter-interview.png?raw=true" alt="채용담당자 인터뷰 화면" width="100%">
+
+### 2. 과제 명세 생성·승인
+
+채용 공고의 필요 역량과 인터뷰 사례로, 같은 공고 지원자 모두가 받는 공통 과제 명세를 만듭니다. 담당자는 검토 표시를 확인한 뒤 승인합니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/09-spec-approval.png?raw=true" alt="과제 명세 승인 화면" width="100%">
+
+### 3. 과제 생성·승인
+
+승인된 명세로 시작 코드와 공개·숨은 테스트를 만들고 직접 돌려 봅니다. 시작 코드와 흔한 구현은 숨은 테스트에서 떨어지고, 허용 구현은 모두 통과해야 승인할 수 있습니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/10-task-approval.png?raw=true" alt="과제 생성 결과와 승인 화면" width="100%">
+
+### 4. 과제 응시
+
+지원자는 웹 IDE에서 과제를 풉니다. 코드 작성은 코딩 에이전트에게, 요구사항 질문은 문제정의 에이전트에게 맡길 수 있습니다. 1단계 구현을 제출하면 운영 중 장애를 다루는 2단계 디버깅이 열립니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/11-exam.png?raw=true" alt="과제 응시 화면" width="100%">
+
+### 5. 평가
+
+테스트 통과율로 매기는 결과 점수와, 문제 정의·위임·분해·검증·판단을 보는 과정 점수를 함께 냅니다. 점수의 근거가 된 응시 기록 장면으로 바로 이동할 수 있습니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/12-evaluation.png?raw=true" alt="평가 리포트 화면" width="100%">
+
+## 어떻게 만들었나
+
+### 역량 온톨로지 — 공고에서 필요 역량 뽑기
+
+EU의 직업·기술 온톨로지 ESCO와 국가직무능력표준 NCS의 능력 단위를 엮어 직무·기술·역량을 잇는 그래프를 만들었습니다. 채용 공고의 기술·역량 문장을 이 그래프의 역량으로 바꿔 필요 역량을 뽑습니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/01-ontology.png?raw=true" alt="역량 온톨로지 구조" width="80%">
+
+### 지원자 매칭 — 이력서와 공고 역량 맞추기
+
+이력서·자기소개서에서 핵심 주장을 뽑아 공고 역량과 맞춥니다. 겹치는 역량, 지원자에게만 있는 역량, 공고에만 있는 역량을 나누고, 지원자가 맡았던 역할(주도·설계·참여)도 함께 봅니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/02-matching.png?raw=true" alt="지원자와 공고 역량 매칭 결과" width="100%">
+
+### 공통 과제와 확장 슬롯
+
+같은 공고 지원자끼리 비교할 수 있도록 공고 기준의 공통 과제를 먼저 만들고, 해당 역량이 있는 지원자에게만 열리는 확장 슬롯을 덧붙입니다.
+
+<table>
+  <tr>
+    <td><img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/03-common-spec.png?raw=true" alt="공통 과제 명세 예시"></td>
+    <td><img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/04-slot-spec.png?raw=true" alt="확장 슬롯 명세 예시"></td>
+  </tr>
+  <tr>
+    <td align="center">공통 과제</td>
+    <td align="center">확장 슬롯</td>
+  </tr>
+</table>
+
+### 과제 코드 생성 파이프라인
+
+명세를 계약으로 바꾸고, 계약대로 시작 코드·채점 문항·답안을 만든 뒤 실제로 돌려 봅니다. 실패하면 원인이 된 단계만 고칩니다. LLM이 실수하기 쉬운 부분은 언어·프레임워크 틀과 규칙 기반 디버깅으로 처리합니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/05-code-pipeline.png?raw=true" alt="과제 코드 생성 파이프라인" width="100%">
+
+### 지원자용 과제와 평가용 과제
+
+지원자에게는 실제 업무 요청처럼 요구사항을 다 적지 않은 글만 보여 줍니다. 공식 요구·공개 수용 기준·추가 조건은 지원자가 질문하거나 자료를 요청할 때 열리고, 평가자는 전부 봅니다.
+
+<table>
+  <tr>
+    <td><img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/06-task-candidate.png?raw=true" alt="지원자에게 보이는 과제"></td>
+    <td><img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/07-task-grading.png?raw=true" alt="평가자에게 보이는 숨은 요구"></td>
+  </tr>
+  <tr>
+    <td align="center">지원자에게 보이는 것</td>
+    <td align="center">평가자만 보는 것</td>
+  </tr>
+</table>
+
+## 저장소
+
+| 저장소 | 내용 |
+| --- | --- |
+| [Wing-C-TEST](https://github.com/Modac-Lab-WingC/Wing-C-TEST) | 코딩 테스트 웹 — 응시 화면, 관리자 화면(인터뷰·명세·과제 승인·평가), API |
+| [Wing-C-Assignment](https://github.com/Modac-Lab-WingC/Wing-C-Assignment) | 과제 명세·과제 코드 생성 서비스 |
+| [Wing-C-Interview](https://github.com/Modac-Lab-WingC/Wing-C-Interview) | 채용담당자 인터뷰와 과제 명세 생성 |
