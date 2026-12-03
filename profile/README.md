@@ -13,7 +13,21 @@ MODAC-LAB 5기 스터디 「AI시대 개발자 채용검증 도구 만들기」�
 
 담당자와 AI가 대화하며 팀이 실제로 겪은 사례와 입사 후 기대하는 결과를 모읍니다. 이름·연락처·회사명은 가명 표시로 가려서 저장하고, AI에도 가린 글만 보냅니다.
 
+**① 공고 고르기** — 회사에 올라온 공고 중 하나를 골라 인터뷰를 시작합니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/interview-1-posting.png?raw=true" alt="인터뷰할 공고 고르기 화면" width="80%">
+
+**② 팀 맥락·사례 대화** — AI가 팀 맥락과 실제 사례를 묻고, 담당자는 채팅처럼 답합니다.
+
 <img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/08-recruiter-interview.png?raw=true" alt="채용담당자 인터뷰 화면" width="100%">
+
+**⑥ 사례·답안 확인** — 대화로 모은 사례나 이미 있는 공개 사례를 증상·원인·처음 대응·처음 대응이 실패한 이유·핵심 통찰·인정할 조치로 정리해 확인합니다. 처음 대응과 그것이 실패한 이유는 지원자가 빠지기 쉬운 함정이 됩니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/interview-6-incident.png?raw=true" alt="사례와 기준 답안 확인 화면" width="100%">
+
+**⑦ 역량 고르기** — 과제로 잴 역량을 2~3개 고릅니다. 공고와 사례에 맞는 역량은 추천으로 미리 골라 두고, 코딩 환경은 공고 직군에 맞춰 정해집니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/interview-7-competencies.png?raw=true" alt="과제로 잴 역량 고르기 화면" width="80%">
 
 ### 2. 과제 명세 생성·승인
 
