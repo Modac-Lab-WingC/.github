@@ -129,16 +129,13 @@ EU의 직업·기술 온톨로지 ESCO와 국가직무능력표준 NCS의 능력
 
 지원자에게는 실제 업무 요청처럼 요구사항을 다 기재하지 않은 글만 제시합니다. 공식 요구·공개 수용 기준·추가 조건은 지원자가 질문하거나 자료를 요청할 때 시스템이 공개하고 평가자는 전부 열람합니다.
 
-<table>
-  <tr>
-    <td><img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/06-task-candidate.png?raw=true" alt="지원자에게 보이는 과제"></td>
-    <td><img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/07-task-grading.png?raw=true" alt="평가자에게 보이는 숨은 요구"></td>
-  </tr>
-  <tr>
-    <td align="center">지원자에게 보이는 것</td>
-    <td align="center">평가자만 보는 것</td>
-  </tr>
-</table>
+**지원자에게 보이는 것**
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/06-task-candidate.png?raw=true" alt="지원자에게 보이는 과제" width="100%">
+
+**평가자만 보는 것**
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/07-task-grading.png?raw=true" alt="평가자에게 보이는 숨은 요구" width="100%">
 
 ## 저장소
 
