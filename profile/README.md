@@ -53,6 +53,10 @@ MODAC-LAB 5기 스터디 「AI시대 개발자 채용검증 도구 만들기」�
 
 <img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/12-evaluation.png?raw=true" alt="평가 리포트 화면" width="100%">
 
+과정 점수의 역량마다 근거가 된 질문·요청이 태그로 붙습니다. 태그를 누르면 오른쪽 과정 타임라인이 그 장면으로 이동합니다.
+
+<img src="https://github.com/Modac-Lab-WingC/.github/blob/main/profile/images/evaluation-timeline-jump.png?raw=true" alt="과정 평가 근거 태그를 눌러 타임라인의 해당 장면으로 이동한 화면" width="100%">
+
 ## 과제 하나 자세히 보기 — 게임 커뮤니티 게시글 목록 조회 API
 
 위 2~5단계 화면은 모두 이 과제입니다. 사례 확인(⑥)에서 본 것과 같은 N+1 쿼리 문제를 다룹니다. 목록이 운영에서만 몇 초씩 느린데 느린 쿼리 기록에는 아무것도 남지 않고 DB 서버를 증설하거나 인덱스를 추가하는 흔한 대응으로는 해결할 수 없는 문제입니다.
